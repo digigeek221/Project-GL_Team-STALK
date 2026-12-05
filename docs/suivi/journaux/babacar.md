@@ -2,12 +2,13 @@
 
 Ajoute une ligne **à chaque séance de travail**, dans la même Pull Request que ton travail. Ce journal sert à remplir la feuille de suivi et l'analyse de la valeur acquise.
 
-Exemple : `| 2026-12-07 | E2-08 | Rédaction des fiches CONV-00 à CONV-03 | 2 | 40 % |`
+Exemple : `| 2026-12-07 | E3-01 | Migrations des tables users et voyages | 2 | 40 % |`
 
-## Mes tâches de l'étape 2
+## Mes tâches
 
-- E2-05 – Fusion UML et base de données : diagramme de classes (4 h estimées)
-- E2-10 – Diagrammes de séquence des fonctionnalités clés (3 h estimées)
+- E3-06 – Données de test côté voyageur (factories et seeders) (4 h estimées)
+- S0-05 – CONV-02 et CONV-03 Démarrer et terminer un voyage (4 h estimées)
+- S0-06 – CONV-05 Accepter ou rejeter une réservation (5 h estimées)
 
 ## Journal
 

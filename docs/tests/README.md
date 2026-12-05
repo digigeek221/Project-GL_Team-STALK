@@ -2,6 +2,8 @@
 
 **Responsable :** chaque membre pour ses fonctionnalités ; plan de test consolidé par Souleyemane Ndeye Coura Ba (sprint 1)
 
+Les cas de test de chaque fonctionnalité sont déjà écrits : c'est la liste « À vérifier avant de dire que c'est fini » de son issue GitHub.
+
 À déposer ici :
 
 - les **cas de test** : pour chaque fonctionnalité, ce qu'on teste, les données utilisées et le résultat attendu ;
