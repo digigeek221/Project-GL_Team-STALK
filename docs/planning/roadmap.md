@@ -1,38 +1,24 @@
 # Feuille de route
 
-> **Proposition du chef de projet, à valider en équipe.** Les dates et l'ordre exact des tâches seront fixés par le PERT et le planning (tâche E2-03). Le CDC est encore en brouillon : cette feuille de route sera ajustée quand la version finale sortira.
+> Le CDC est encore en brouillon : cette feuille de route sera ajustée quand la version finale sortira. Les dates suivent le planning validé par l'équipe.
 
 ## Les étapes du projet
 
-Le CDC prévoit 6 séances de 4 heures, puis une soutenance (§4.1). Chaque étape correspond à un jalon GitHub.
-
-| Étape | Séances du CDC | Contenu | Jalon GitHub |
+| Étape | Contenu | Où en est-on | Jalon GitHub |
 | --- | --- | --- | --- |
-| Étape 1 – Démarrage | Séance 1 | Lecture du CDC, rôles, environnement, base de données, UML, prototype | – |
-| Étape 2 – Organisation | Séance 2 | WBS, coûts, PERT, planning, fusion UML et base de données, maquettes | Étape 2 – Organisation |
-| Sprint 0 | Séances 3 et 4 | Toutes les fonctionnalités P0 | Sprint 0 – Fonctionnalités P0 |
-| Sprint 1 | Séance 5 | Fonctionnalités P1 | Sprint 1 – Fonctionnalités P1 |
-| Sprint 2 | Séance 6 | Fonctionnalités P2, rapports de test, manuel utilisateur | Sprint 2 – P2, tests et manuel |
-| Soutenance | Après la séance 6 | Démonstration et questions individuelles | Soutenance |
+| Étape 1 – Phase théorique | Lecture du CDC, rôles, spécifications, UML, base de données, maquettes, planning | Validée en réunion le 4 décembre 2026 | – |
+| Étape 2 – Organisation | Dépôt GitHub, règles de l'équipe, invitations, attribution des tâches | En cours (issue #1) | Étape 2 – Organisation |
+| Étape 3 – Base commune du code | Tables, connexion et rôles, cadre des pages, données de test | À faire : [etape-3-base-commune.md](etape-3-base-commune.md) | Étape 3 – Base commune du code |
+| Sprint 0 | Toutes les fonctionnalités P0 | À faire : [sprint-0.md](sprint-0.md) | Sprint 0 – Fonctionnalités P0 |
+| Sprint 1 | Fonctionnalités P1, plan et rapports de test, démo en ligne | Issues créées au début du sprint | Sprint 1 – Fonctionnalités P1 |
+| Sprint 2 | Fonctionnalités P2, manuel utilisateur, finitions | Issues créées au début du sprint | Sprint 2 – P2, tests et manuel |
+| Soutenance | Démonstration et questions individuelles | – | Soutenance |
 
-Les tâches de l'étape 2 sont détaillées dans [etape-2.md](etape-2.md). Les issues des sprints seront créées au début de chaque sprint, pas avant : on avance pas à pas.
+On avance pas à pas : les issues d'un sprint sont créées quand le sprint précédent est presque fini.
 
-## Répartition proposée des fonctionnalités
+## Prévision pour les sprints 1 et 2
 
-Chacun garde un domaine proche de son rôle de départ, pour ne pas repartir de zéro.
-
-### Sprint 0 – P0
-
-| Fonctionnalité | Responsable |
-| --- | --- |
-| Connexion, déconnexion et rôles (convoyeur, voyageur) | Mouhamed Dione |
-| CONV-00 Inscription du convoyeur · VOY-00 Inscription du voyageur | Souleyemane Ndeye Coura Ba |
-| CONV-01 Planifier un voyage · CONV-04 Annuler un voyage planifié | Benimianz |
-| CONV-02 Démarrer · CONV-03 Terminer · CONV-05 Accepter ou rejeter une réservation | Babacar Ba |
-| VOY-01 Recharger sa wallet · VOY-02 Rechercher une destination | Abdoulaye Ndiaye |
-| VOY-03 Réserver un voyage · VOY-04 Annuler une réservation confirmée | Sérigne Mbaye Diouf |
-
-Dépendances à surveiller : VOY-03 (réserver) a besoin de CONV-01 (voyages planifiés) et de VOY-01 (wallet) ; CONV-05 (accepter) a besoin de VOY-03.
+Chacun garde un domaine proche de ses fonctionnalités du Sprint 0.
 
 ### Sprint 1 – P1
 

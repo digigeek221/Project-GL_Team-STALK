@@ -1,6 +1,6 @@
 # Spécifications
 
-**Responsable :** Benimianz (relecture : Babacar Ba) · **Tâches :** E2-08, E2-09
+**Responsables :** Benimianz, Babacar Ba · validé le 4 décembre 2026 : dépôt dans l'issue E3-05
 
 À déposer ici :
 

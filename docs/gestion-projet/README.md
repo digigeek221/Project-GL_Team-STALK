@@ -1,6 +1,6 @@
 # Gestion de projet
 
-**Responsable :** Mouhamed Dione · **Tâches :** E2-02, E2-03
+**Responsable :** Mouhamed Dione · validé en réunion le 4 décembre 2026 : il reste à déposer les fichiers ici
 
 À déposer ici :
 

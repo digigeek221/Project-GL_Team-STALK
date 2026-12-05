@@ -1,6 +1,6 @@
 # Conception UML
 
-**Responsable :** Babacar Ba (avec Souleyemane Ndeye Coura Ba pour le diagramme de classes) · **Tâches :** E2-05, E2-10
+**Responsables :** Benimianz, Babacar Ba · validé le 4 décembre 2026 : dépôt dans l'issue E3-06
 
 À déposer ici :
 

@@ -4,21 +4,30 @@ Elle récapitule l'avancement de chaque tâche : qui est intervenu et combien de
 
 Statuts possibles : À faire · En cours · En revue · Terminé · Bloqué.
 
-## Étape 2 – Organisation
+## Étape 3 – Base commune du code
 
-| Code | Tâche | Responsable(s) | Estimé (h) | Passé (h) | Avancement | Statut |
+| Code | Tâche | Responsable | Estimé (h) | Passé (h) | Avancement | Statut |
 | --- | --- | --- | --- | --- | --- | --- |
-| E2-01 | Mise en place du dépôt GitHub | Mouhamed Dione | 2 | 0 | 0 % | À faire |
-| E2-02 | WBS final et estimation des coûts | Mouhamed Dione | 4 | 0 | 0 % | À faire |
-| E2-03 | Modèle de processus, diagramme PERT et planning | Mouhamed Dione | 4 | 0 | 0 % | À faire |
-| E2-04 | Feuille de suivi et analyse de la valeur acquise | Mouhamed Dione | 2 | 0 | 0 % | À faire |
-| E2-05 | Fusion UML et base de données : diagramme de classes | Babacar Ba, Souleyemane Ndeye Coura Ba | 4 | 0 | 0 % | À faire |
-| E2-06 | Schéma de la base de données (MCD/MLD) et script SQL | Souleyemane Ndeye Coura Ba | 3 | 0 | 0 % | À faire |
-| E2-07 | Migrations Laravel, modèles et données de test | Souleyemane Ndeye Coura Ba | 4 | 0 | 0 % | À faire |
-| E2-08 | Cahier des spécifications fonctionnelles | Benimianz | 4 | 0 | 0 % | À faire |
-| E2-09 | Diagramme de cas d'utilisation | Benimianz | 3 | 0 | 0 % | À faire |
-| E2-10 | Diagrammes de séquence des fonctionnalités clés | Babacar Ba | 3 | 0 | 0 % | À faire |
-| E2-11 | Maquettes du parcours voyageur | Abdoulaye Ndiaye | 4 | 0 | 0 % | À faire |
-| E2-12 | Maquettes du parcours convoyeur | Sérigne Mbaye Diouf | 4 | 0 | 0 % | À faire |
-| E2-13 | Gabarit commun des pages (Blade) | Abdoulaye Ndiaye, Sérigne Mbaye Diouf | 4 | 0 | 0 % | À faire |
-| **Total** | | | **45** | **0** | | |
+| E3-01 | Créer les tables de la base (migrations et modèles) | Souleyemane Ndeye Coura Ba | 6 | 0 | 0 % | À faire |
+| E3-02 | Connexion, déconnexion et rôles | Mouhamed Dione | 6 | 0 | 0 % | À faire |
+| E3-03 | Gabarit commun des pages (le cadre du site) | Abdoulaye Ndiaye | 4 | 0 | 0 % | À faire |
+| E3-04 | Page d'accueil et espaces convoyeur et voyageur | Sérigne Mbaye Diouf | 4 | 0 | 0 % | À faire |
+| E3-05 | Données de test côté convoyeur (factories et seeders) | Benimianz | 4 | 0 | 0 % | À faire |
+| E3-06 | Données de test côté voyageur (factories et seeders) | Babacar Ba | 4 | 0 | 0 % | À faire |
+| **Total** | | | **28** | **0** | | |
+
+## Sprint 0 – Fonctionnalités P0
+
+| Code | Tâche | Responsable | Estimé (h) | Passé (h) | Avancement | Statut |
+| --- | --- | --- | --- | --- | --- | --- |
+| S0-01 | CONV-00 Inscription du convoyeur | Souleyemane Ndeye Coura Ba | 4 | 0 | 0 % | À faire |
+| S0-02 | VOY-00 Inscription du voyageur | Souleyemane Ndeye Coura Ba | 3 | 0 | 0 % | À faire |
+| S0-03 | CONV-01 Planifier un voyage | Benimianz | 5 | 0 | 0 % | À faire |
+| S0-04 | CONV-04 Annuler un voyage planifié | Benimianz | 4 | 0 | 0 % | À faire |
+| S0-05 | CONV-02 et CONV-03 Démarrer et terminer un voyage | Babacar Ba | 4 | 0 | 0 % | À faire |
+| S0-06 | CONV-05 Accepter ou rejeter une réservation | Babacar Ba | 5 | 0 | 0 % | À faire |
+| S0-07 | VOY-01 Recharger sa wallet | Abdoulaye Ndiaye | 4 | 0 | 0 % | À faire |
+| S0-08 | VOY-02 Rechercher une destination | Abdoulaye Ndiaye | 5 | 0 | 0 % | À faire |
+| S0-09 | VOY-03 Réserver un voyage | Sérigne Mbaye Diouf | 5 | 0 | 0 % | À faire |
+| S0-10 | VOY-04 Annuler une réservation confirmée | Sérigne Mbaye Diouf | 4 | 0 | 0 % | À faire |
+| **Total** | | | **43** | **0** | | |
