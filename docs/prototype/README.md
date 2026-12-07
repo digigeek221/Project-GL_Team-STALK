@@ -1,6 +1,6 @@
 # Prototype
 
-**Responsables :** Abdoulaye Ndiaye (parcours voyageur), Sérigne Mbaye Diouf (parcours convoyeur) · **Tâches :** E2-11, E2-12, E2-13
+**Responsables :** Abdoulaye Ndiaye (parcours voyageur), Sérigne Mbaye Diouf (parcours convoyeur) · validé le 4 décembre 2026 : dépôt dans les issues E3-03 et E3-04
 
 À déposer ici :
 

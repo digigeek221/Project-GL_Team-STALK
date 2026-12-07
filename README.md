@@ -25,7 +25,7 @@ Le cahier des charges le dit clairement : **la méthode compte plus que le produ
 ## Où en est-on ?
 
 - Feuille de route : [docs/planning/roadmap.md](docs/planning/roadmap.md)
-- Tâches de l'étape en cours : [docs/planning/etape-2.md](docs/planning/etape-2.md) et l'onglet **Issues** du dépôt
+- Étape en cours : [Étape 3 – Base commune du code](docs/planning/etape-3-base-commune.md), puis le [Sprint 0](docs/planning/sprint-0.md). Le détail de chaque tâche est dans son issue (onglet **Issues**).
 - Avancement : [docs/suivi/feuille-de-suivi.md](docs/suivi/feuille-de-suivi.md)
 
 ## Installer le projet (une seule fois)
@@ -55,10 +55,10 @@ Il te faut : **Git**, **PHP 8.3 ou plus** (vérifie avec `php -v`), **Composer**
 
 4. Démarre **MySQL** dans XAMPP, puis crée une base vide nommée `covoiturage_thies` dans phpMyAdmin.
 
-5. Crée les tables :
+5. Crée les tables et les données de test :
 
    ```bash
-   php artisan migrate
+   php artisan migrate --seed
    ```
 
 6. Lance le site, puis ouvre http://localhost:8000 :
@@ -70,7 +70,7 @@ Il te faut : **Git**, **PHP 8.3 ou plus** (vérifie avec `php -v`), **Composer**
 
 ## Travailler sur une tâche
 
-Avant chaque nouvelle tâche, mets-toi à jour : `git checkout main` puis `git pull`.
+Avant chaque nouvelle tâche, mets-toi à jour : `git checkout main`, `git pull`, puis `php artisan migrate`.
 
 1. Sur GitHub, ouvre l'onglet **Issues** et trouve ta tâche (elle porte ton nom dans « Assignees »).
 2. Dans l'issue, clique sur **Create a branch** (colonne de droite), puis récupère la branche :
@@ -98,6 +98,7 @@ Avant chaque nouvelle tâche, mets-toi à jour : `git checkout main` puis `git p
 - Une tâche = une issue = une branche = une Pull Request.
 - On ne met **jamais** le fichier `.env` ni le dossier `vendor/` sur GitHub (ils sont déjà ignorés).
 - Chaque document va dans son dossier : voir [docs/README.md](docs/README.md).
+- On ne touche pas aux tables dans phpMyAdmin : seule la personne responsable de la base (Souleyemane) modifie leur structure, par des migrations. Les règles sont dans [AGENTS.md](AGENTS.md#4-base-de-données--les-règles).
 - On remplit son journal à chaque séance de travail.
 - Bloqué depuis plus d'une heure ? On le dit sur Discord, dans l'issue ou au chef de projet.
 
