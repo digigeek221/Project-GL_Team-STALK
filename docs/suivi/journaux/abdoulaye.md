@@ -14,3 +14,4 @@ Exemple : `| 2026-12-07 | E3-01 | Migrations des tables users et voyages | 2 | 4
 
 | Date | Tâche | Ce que j'ai fait | Temps passé (h) | Avancement |
 | --- | --- | --- | --- | --- |
+| 08/12/2026 | E3-03 Gabarit | Création app.blade.php, menu dynamique et tests | 4h | Terminé |
