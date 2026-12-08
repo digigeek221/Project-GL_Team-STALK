@@ -44,11 +44,14 @@ Chaque membre a sa propre base sur son ordinateur. Pour qu'elles restent toutes 
 | Identifiant à la connexion | l'e-mail ou le téléphone saisi dans le même champ du formulaire ; rechercher dans `users.email` ou `users.telephone` |
 | Téléphone (`users.telephone`) | 9 chiffres sans espaces ni indicatif (`771234567`) : toujours enregistrer `App\Support\Telephone::normaliser($numero)` |
 | E-mail (`users.email`) | unique |
-| États d'un voyage | `planifie`, `en_cours`, `termine`, `annule` |
-| États d'une réservation | `envoyee`, `confirmee`, `rejetee`, `annulee` |
-| Modèles | `User`, `Voiture`, `Voyage`, `Reservation`, `Wallet`, `Transaction` |
+| Voyage (table `voyage`) | `statut` : `planifie`, `en_cours`, `termine`, `annule` ; `date_heure`, `type_route` (`PEAGE` ou `NATIONALE`), `ville_destination`, `distance_km`, `prix_par_place` |
+| Réservation (table `reservation`) | `statut` : `envoyee`, `confirmee`, `rejetee`, `annulee` ; `montant` |
+| Opérations de wallet (table `transaction_wallet`) | `type` : `RECHARGE`, `PAIEMENT`, `PENALITE`, `REMBOURSEMENT`, `GAIN` |
+| Modèles | `User`, `Voiture`, `Voyage`, `Reservation`, `Wallet`, `Transaction`, `Notification`, `Incident`, `Parametre` |
 | Places restantes d'un voyage | `$voyage->placesRestantes()` |
-| Pénalités (montants provisoires) | `config('covoiturage.penalite_annulation_convoyeur')`, `config('covoiturage.penalite_annulation_voyageur')` |
+| Règles de prix (réponses du client) | valeurs dans `config/covoiturage.php` ; calculs avec `App\Support\Tarif` : `villes()`, `distance($ville)`, `prixPlace($ville)`, `partConvoyeur($montant)`, `partPlateforme($montant)`, `penaliteAnnulationVoyageur($montant)` |
+| Pénalité du convoyeur | `config('covoiturage.penalite_annulation_convoyeur')` (500 F) |
+| Wallet de la plateforme | `Wallet::plateforme()` (issue #36) : elle garde l'argent entre la confirmation et la fin du voyage |
 | Routes | `login`, `logout`, `convoyeur.*` (préfixe `/convoyeur`), `voyageur.*` (préfixe `/voyageur`) |
 | Cadre des pages | `@extends('layouts.app')` et `@section('contenu')` |
 | Messages à l'utilisateur | `->with('succes', '...')` et `->with('erreur', '...')` |
