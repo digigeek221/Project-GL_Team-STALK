@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
             'role' => 'voyageur',
             'prenom' => 'Test',
             'nom' => 'Utilisateur',
-            'login' => 'test-voyageur@example.test',
+            'email' => 'test-voyageur@example.test',
         ]);
     }
 }

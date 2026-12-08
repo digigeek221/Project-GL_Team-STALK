@@ -15,8 +15,8 @@ return new class extends Migration
             $table->string('nom', 80);
             $table->date('date_naissance');
             $table->string('telephone', 20)->unique();
-            $table->string('adresse', 255);
-            $table->string('login', 50)->unique();
+            $table->string('adresse_domicile', 255);
+            $table->string('email')->unique();
             $table->string('mot_de_passe_hash', 255);
             $table->dateTime('date_creation')->useCurrent();
         });

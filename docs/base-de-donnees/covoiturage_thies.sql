@@ -417,13 +417,13 @@ CREATE TABLE `users` (
   `nom` varchar(80) NOT NULL,
   `date_naissance` date NOT NULL,
   `telephone` varchar(20) NOT NULL,
-  `adresse` varchar(255) NOT NULL,
-  `login` varchar(50) NOT NULL,
+  `adresse_domicile` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
   `mot_de_passe_hash` varchar(255) NOT NULL,
   `date_creation` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_telephone_unique` (`telephone`),
-  UNIQUE KEY `users_login_unique` (`login`)
+  UNIQUE KEY `users_email_unique` (`email`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -434,7 +434,7 @@ CREATE TABLE `users` (
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
 INSERT INTO `users` VALUES
-(1,'voyageur','Test','Utilisateur','1999-07-31','776623007','impasse Julie Gosselin\n29265 Louis','test-voyageur@example.test','$2y$12$ZRX4o6VXrpqaC032CmDGo.LnYT8eCh7NHYi9H5s/OmgbadwnKGwSW','2026-12-08 13:29:17');
+(1,'voyageur','Test','Utilisateur','2021-01-22','777501063','69, boulevard Aimée Marie\n07169 Adamboeuf','test-voyageur@example.test','$2y$12$Zk9uADj0PNRpLSmAyhNAieDjE4MSBmg72/gJ/TI0m0tl8mJdInALG','2026-12-08 18:24:16');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -539,4 +539,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-08 13:29:39
+-- Dump completed on 2026-12-08 18:24:31

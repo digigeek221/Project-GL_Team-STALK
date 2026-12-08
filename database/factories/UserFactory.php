@@ -23,8 +23,8 @@ class UserFactory extends Factory
             'nom' => fake()->lastName(),
             'date_naissance' => fake()->date(),
             'telephone' => fake()->unique()->numerify('77#######'),
-            'adresse' => fake()->address(),
-            'login' => fake()->unique()->numerify('user####').'@example.test',
+            'adresse_domicile' => fake()->address(),
+            'email' => fake()->unique()->safeEmail(),
             'mot_de_passe_hash' => Hash::make('password'),
         ];
     }

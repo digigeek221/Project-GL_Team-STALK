@@ -19,7 +19,7 @@ class DatabaseSchemaTest extends TestCase
         $expectedColumns = [
             'users' => [
                 'id', 'role', 'prenom', 'nom', 'date_naissance', 'telephone',
-                'adresse', 'login', 'mot_de_passe_hash', 'date_creation',
+                'adresse_domicile', 'email', 'mot_de_passe_hash', 'date_creation',
             ],
             'voiture' => ['id', 'convoyeur_id', 'marque', 'nombre_places', 'climatisee'],
             'voyage' => [
@@ -79,7 +79,7 @@ class DatabaseSchemaTest extends TestCase
             $this->assertSame($foreignKeys, $actual, "Clés étrangères incorrectes pour {$table}.");
         }
 
-        foreach (['users' => ['telephone', 'login'], 'wallet' => ['utilisateur_id']] as $table => $columns) {
+        foreach (['users' => ['telephone', 'email'], 'wallet' => ['utilisateur_id']] as $table => $columns) {
             $uniqueColumns = collect(Schema::getIndexes($table))
                 ->filter(fn (array $index) => $index['unique'])
                 ->flatMap(fn (array $index) => $index['columns'])

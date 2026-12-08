@@ -17,8 +17,8 @@ use Illuminate\Notifications\Notifiable;
     'nom',
     'date_naissance',
     'telephone',
-    'adresse',
-    'login',
+    'adresse_domicile',
+    'email',
     'mot_de_passe_hash',
 ])]
 #[Hidden(['mot_de_passe_hash'])]
