@@ -43,7 +43,8 @@ class ConnexionController extends Controller
             ? ['email' => $donnees['login']]
             : ['telephone' => Telephone::normaliser($donnees['login'])];
 
-        if (! Auth::attempt($identifiants + ['password' => $donnees['password']], $request->boolean('se_souvenir'))) {
+        // Pas d'option « se souvenir de moi » : la table users n'a pas de colonne remember_token (#14).
+        if (! Auth::attempt($identifiants + ['password' => $donnees['password']])) {
             return back()
                 ->withErrors(['login' => 'Identifiants incorrects.'])
                 ->onlyInput('login');

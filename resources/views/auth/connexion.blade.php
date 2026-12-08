@@ -37,10 +37,6 @@
                 @enderror
             </div>
 
-            <label class="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="se_souvenir" value="1"> Se souvenir de moi
-            </label>
-
             <button type="submit" class="w-full rounded bg-emerald-700 px-4 py-2 font-medium text-white hover:bg-emerald-800">
                 Se connecter
             </button>
