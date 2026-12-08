@@ -16,7 +16,7 @@ class VerifierRole
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         if (! in_array($request->user()?->role, $roles, true)) {
-            abort(403, "Cette page n'est pas accessible avec ton compte.");
+            abort(403, "Cette page n'est pas accessible avec votre compte.");
         }
 
         return $next($request);
