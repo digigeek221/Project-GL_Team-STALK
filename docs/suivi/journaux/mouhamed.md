@@ -14,3 +14,4 @@ Exemple : `| 2026-12-07 | E3-01 | Migrations des tables users et voyages | 2 | 4
 
 | Date | Tâche | Ce que j'ai fait | Temps passé (h) | Avancement |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 | E3-02 (#15) | Connexion (e-mail ou téléphone), déconnexion, contrôle des rôles, pages provisoires des espaces, tests (codé avec Claude Code) | à compléter | 90 % (4 tests attendent les colonnes role et telephone, #14) |

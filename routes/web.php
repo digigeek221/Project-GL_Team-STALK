@@ -1,7 +1,33 @@
 <?php
 
+use App\Http\Controllers\Auth\ConnexionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('test');
+    return view('welcome');
+});
+
+// Connexion et déconnexion (E3-02 : Mouhamed)
+Route::middleware('guest')->group(function () {
+    Route::get('/connexion', [ConnexionController::class, 'create'])->name('login');
+    Route::post('/connexion', [ConnexionController::class, 'store'])
+        ->middleware('throttle:5,1') // au maximum 5 essais par minute
+        ->name('connexion');
+    // CONV-00, VOY-00 (inscriptions) : Souleyemane
+});
+
+Route::post('/deconnexion', [ConnexionController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
+
+// Espace convoyeur : réservé aux utilisateurs connectés avec le rôle « convoyeur »
+Route::middleware(['auth', 'role:convoyeur'])->prefix('convoyeur')->name('convoyeur.')->group(function () {
+    Route::view('/', 'convoyeur.accueil')->name('accueil');
+    // CONV-01, CONV-04 : Benimianz — CONV-02, CONV-03, CONV-05 : Babacar
+});
+
+// Espace voyageur : réservé aux utilisateurs connectés avec le rôle « voyageur »
+Route::middleware(['auth', 'role:voyageur'])->prefix('voyageur')->name('voyageur.')->group(function () {
+    Route::view('/', 'voyageur.accueil')->name('accueil');
+    // VOY-01, VOY-02 : Abdoulaye — VOY-03, VOY-04 : Sérigne
 });
