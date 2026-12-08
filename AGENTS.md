@@ -41,6 +41,8 @@ Chaque membre a sa propre base sur son ordinateur. Pour qu'elles restent toutes 
 | Élément | Nom à utiliser |
 | --- | --- |
 | Rôles (`users.role`) | `convoyeur`, `voyageur`, `administrateur` |
+| Login à la connexion | l'e-mail **ou** le téléphone, dans le même champ `login` |
+| Téléphone (`users.telephone`) | 9 chiffres sans espaces ni indicatif (`771234567`) : toujours enregistrer `App\Support\Telephone::normaliser($numero)` |
 | États d'un voyage | `planifie`, `en_cours`, `termine`, `annule` |
 | États d'une réservation | `envoyee`, `confirmee`, `rejetee`, `annulee` |
 | Modèles | `User`, `Voiture`, `Voyage`, `Reservation`, `Wallet`, `Transaction` |

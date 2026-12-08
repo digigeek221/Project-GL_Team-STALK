@@ -14,3 +14,4 @@ Exemple : `| 2026-12-07 | E3-01 | Migrations des tables users et voyages | 2 | 4
 
 | Date | Tâche | Ce que j'ai fait | Temps passé (h) | Avancement |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 | E3-01 | Migrations et modèles Laravel, adaptation de users, seed, vérification des tables et clés étrangères, ajout des diagrammes et de l’export SQL, Pint et tests | 3,5 | 95 % |
