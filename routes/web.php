@@ -31,3 +31,8 @@ Route::middleware(['auth', 'role:voyageur'])->prefix('voyageur')->name('voyageur
     Route::view('/', 'voyageur.accueil')->name('accueil');
     // VOY-01, VOY-02 : Abdoulaye — VOY-03, VOY-04 : Sérigne
 });
+
+// Route temporaire pour tester le gabarit (Issue #16)
+Route::get('/test-layout', function () {
+    return view('test');
+});
