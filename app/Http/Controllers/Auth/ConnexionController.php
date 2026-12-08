@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\Telephone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,8 +13,7 @@ use Illuminate\View\View;
 /**
  * E3-02 – Connexion et déconnexion (issue #15).
  *
- * Le login est l'adresse e-mail. Si le schéma validé utilise le téléphone,
- * il suffit de remplacer « email » par « telephone » dans store() et dans la vue.
+ * Le login est au choix l'adresse e-mail ou le numéro de téléphone, dans un seul champ « login ».
  */
 class ConnexionController extends Controller
 {
@@ -30,19 +30,23 @@ class ConnexionController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $identifiants = $request->validate([
-            'email' => ['required', 'email'],
+        $donnees = $request->validate([
+            'login' => ['required', 'string'],
             'password' => ['required', 'string'],
         ], [
-            'email.required' => 'Saisis ton adresse e-mail.',
-            'email.email' => "Cette adresse e-mail n'est pas valide.",
+            'login.required' => 'Saisis ton adresse e-mail ou ton numéro de téléphone.',
             'password.required' => 'Saisis ton mot de passe.',
         ]);
 
-        if (! Auth::attempt($identifiants, $request->boolean('se_souvenir'))) {
+        // Une adresse e-mail valide → on cherche par e-mail ; sinon → par téléphone (format commun).
+        $identifiants = filter_var($donnees['login'], FILTER_VALIDATE_EMAIL)
+            ? ['email' => $donnees['login']]
+            : ['telephone' => Telephone::normaliser($donnees['login'])];
+
+        if (! Auth::attempt($identifiants + ['password' => $donnees['password']], $request->boolean('se_souvenir'))) {
             return back()
-                ->withErrors(['email' => 'Identifiants incorrects.'])
-                ->onlyInput('email');
+                ->withErrors(['login' => 'Identifiants incorrects.'])
+                ->onlyInput('login');
         }
 
         // Nouvelle session après la connexion : protège contre le vol de session.

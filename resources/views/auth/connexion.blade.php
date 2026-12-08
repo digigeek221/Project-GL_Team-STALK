@@ -19,10 +19,11 @@
             @csrf
 
             <div>
-                <label for="email" class="mb-1 block text-sm font-medium">Adresse e-mail</label>
-                <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
-                       autocomplete="username" class="w-full rounded border border-gray-300 px-3 py-2">
-                @error('email')
+                <label for="login" class="mb-1 block text-sm font-medium">E-mail ou numéro de téléphone</label>
+                <input id="login" name="login" type="text" value="{{ old('login') }}" required autofocus
+                       autocomplete="username" placeholder="exemple@mail.sn ou 77 123 45 67"
+                       class="w-full rounded border border-gray-300 px-3 py-2">
+                @error('login')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
             </div>

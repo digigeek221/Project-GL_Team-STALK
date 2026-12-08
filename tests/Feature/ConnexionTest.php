@@ -26,7 +26,29 @@ class ConnexionTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->post('/connexion', ['email' => $user->email, 'password' => 'password'])
+        $this->post('/connexion', ['login' => $user->email, 'password' => 'password'])
+            ->assertRedirect();
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_on_peut_se_connecter_avec_son_numero_de_telephone(): void
+    {
+        $this->exigerLaColonne('telephone');
+        $user = User::factory()->create(['telephone' => '771234567']);
+
+        $this->post('/connexion', ['login' => '77 123 45 67', 'password' => 'password'])
+            ->assertRedirect();
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_le_telephone_marche_aussi_avec_l_indicatif(): void
+    {
+        $this->exigerLaColonne('telephone');
+        $user = User::factory()->create(['telephone' => '771234567']);
+
+        $this->post('/connexion', ['login' => '+221 77 123 45 67', 'password' => 'password'])
             ->assertRedirect();
 
         $this->assertAuthenticatedAs($user);
@@ -34,19 +56,19 @@ class ConnexionTest extends TestCase
 
     public function test_un_convoyeur_qui_se_connecte_arrive_dans_son_espace(): void
     {
-        $this->exigerLaColonneRole();
+        $this->exigerLaColonne('role');
         $convoyeur = User::factory()->create(['role' => 'convoyeur']);
 
-        $this->post('/connexion', ['email' => $convoyeur->email, 'password' => 'password'])
+        $this->post('/connexion', ['login' => $convoyeur->email, 'password' => 'password'])
             ->assertRedirect('/convoyeur');
     }
 
     public function test_un_voyageur_qui_se_connecte_arrive_dans_son_espace(): void
     {
-        $this->exigerLaColonneRole();
+        $this->exigerLaColonne('role');
         $voyageur = User::factory()->create(['role' => 'voyageur']);
 
-        $this->post('/connexion', ['email' => $voyageur->email, 'password' => 'password'])
+        $this->post('/connexion', ['login' => $voyageur->email, 'password' => 'password'])
             ->assertRedirect('/voyageur');
     }
 
@@ -55,9 +77,9 @@ class ConnexionTest extends TestCase
         $user = User::factory()->create();
 
         $this->from('/connexion')
-            ->post('/connexion', ['email' => $user->email, 'password' => 'mauvais-mot-de-passe'])
+            ->post('/connexion', ['login' => $user->email, 'password' => 'mauvais-mot-de-passe'])
             ->assertRedirect('/connexion')
-            ->assertSessionHasErrors(['email' => 'Identifiants incorrects.']);
+            ->assertSessionHasErrors(['login' => 'Identifiants incorrects.']);
 
         $this->assertGuest();
     }
@@ -106,13 +128,13 @@ class ConnexionTest extends TestCase
     }
 
     /**
-     * Les tests qui enregistrent un rôle en base ont besoin de la colonne « role »
-     * créée par Souleyemane (E3-01, issue #14). Ils s'activent tout seuls ensuite.
+     * Certains tests ont besoin des colonnes « role » et « telephone » créées par Souleyemane
+     * (E3-01, issue #14). Ils sont mis en attente avant, puis s'activent tout seuls.
      */
-    private function exigerLaColonneRole(): void
+    private function exigerLaColonne(string $colonne): void
     {
-        if (! Schema::hasColumn('users', 'role')) {
-            $this->markTestSkipped('En attente de la colonne « role » (E3-01, issue #14).');
+        if (! Schema::hasColumn('users', $colonne)) {
+            $this->markTestSkipped("En attente de la colonne « {$colonne} » (E3-01, issue #14).");
         }
     }
 }
