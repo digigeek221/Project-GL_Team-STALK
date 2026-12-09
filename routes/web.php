@@ -3,9 +3,8 @@
 use App\Http\Controllers\Auth\ConnexionController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Page d'accueil publique (E3-04)
+Route::view('/', 'accueil')->name('accueil');
 
 // Connexion et déconnexion (E3-02 : Mouhamed)
 Route::middleware('guest')->group(function () {

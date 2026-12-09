@@ -34,8 +34,8 @@ class ConnexionController extends Controller
             'login' => ['required', 'string'],
             'password' => ['required', 'string'],
         ], [
-            'login.required' => 'Saisis ton adresse e-mail ou ton numéro de téléphone.',
-            'password.required' => 'Saisis ton mot de passe.',
+            'login.required' => 'Saisissez votre adresse e-mail ou votre numéro de téléphone.',
+            'password.required' => 'Saisissez votre mot de passe.',
         ]);
 
         // Une adresse e-mail valide → on cherche par e-mail ; sinon → par téléphone (format commun).

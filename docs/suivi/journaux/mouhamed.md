@@ -15,3 +15,5 @@ Exemple : `| 2026-12-07 | E3-01 | Migrations des tables users et voyages | 2 | 4
 | Date | Tâche | Ce que j'ai fait | Temps passé (h) | Avancement |
 | --- | --- | --- | --- | --- |
 | 2026-12-08 | E3-02 (#15) | Connexion (e-mail ou téléphone), déconnexion, contrôle des rôles, pages provisoires des espaces, tests (codé avec Claude Code) | à compléter | 90 % (4 tests attendent les colonnes role et telephone, #14) |
+| 2026-12-08 | E3-04 (#17) | Reprise de la tâche de Sérigne : page d'accueil, espaces convoyeur et voyageur dans le cadre commun, page de connexion passée dans le cadre, tests (codé avec Claude Code) | à compléter | 100 % |
+| 2026-12-08 | E3-08 (#37) | Intégration des réponses du client : résumé du CDC, règles de prix (config, Tarif), noms communs, issues du Sprint 0 (fait avec Claude Code) | à compléter | 100 % |
