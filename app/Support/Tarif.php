@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Support;
+
+use InvalidArgumentException;
+
+/**
+ * Calculs de prix communs à toute l'équipe, d'après les réponses du client (issue #37).
+ * Les valeurs sont dans config/covoiturage.php : on ne les recopie jamais dans le code.
+ */
+class Tarif
+{
+    /**
+     * Villes de destination proposées, avec leur distance depuis Thiès en km (Q16, Q35).
+     *
+     * @return array<string, int>
+     */
+    public static function villes(): array
+    {
+        return config('covoiturage.villes');
+    }
+
+    /**
+     * Distance entre Thiès et une ville de destination, en km.
+     */
+    public static function distance(string $ville): int
+    {
+        $villes = self::villes();
+
+        if (! array_key_exists($ville, $villes)) {
+            throw new InvalidArgumentException("Ville de destination inconnue : {$ville}");
+        }
+
+        return $villes[$ville];
+    }
+
+    /**
+     * Prix d'une place, calculé par la plateforme selon la distance (Q15), arrondi à la centaine de francs.
+     */
+    public static function prixPlace(string $ville): int
+    {
+        return (int) round(self::distance($ville) * config('covoiturage.prix_par_km'), -2);
+    }
+
+    /**
+     * Part de la plateforme sur un montant : 20 % (Q26).
+     */
+    public static function partPlateforme(float $montant): int
+    {
+        return (int) round($montant * config('covoiturage.commission_plateforme'));
+    }
+
+    /**
+     * Part du convoyeur sur un montant : le reste, soit 80 % (Q26).
+     * Les deux parts additionnées redonnent toujours le montant.
+     */
+    public static function partConvoyeur(float $montant): int
+    {
+        return (int) round($montant) - self::partPlateforme($montant);
+    }
+
+    /**
+     * Pénalité quand un voyageur annule une réservation confirmée : 20 % du prix (Q30).
+     */
+    public static function penaliteAnnulationVoyageur(float $montant): int
+    {
+        return (int) round($montant * config('covoiturage.taux_penalite_annulation_voyageur'));
+    }
+}

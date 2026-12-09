@@ -51,9 +51,33 @@ Contrainte (§6) : aucun budget. On utilise des logiciels open source et le mat�
 - **Voyage** : planifié → en cours → terminé, ou planifié → annulé.
 - **Réservation** : envoyée → confirmée ou rejetée, puis confirmée → annulée.
 
-## Questions ouvertes (à poser au professeur)
+## Réponses du client (7 décembre 2026)
 
-- Montant des pénalités d'annulation (CONV-04, VOY-04) et prix d'une place.
-- Rôle et fonctionnalités de l'administrateur : il est cité au §9, mais aucune fonctionnalité ne le concerne.
-- Calcul du kilométrage pour les statistiques (CONV-07, VOY-08).
+Réponses de M. Fall au questionnaire de l'équipe DEV (fichier `Questions_client_equipe_DEV-reponses-client.docx`, partagé par le chef de projet). C'est le même client et le même cahier des charges : ces règles s'appliquent à notre projet. Le numéro entre parenthèses renvoie à la question. Les valeurs chiffrées sont dans `config/covoiturage.php`, et les calculs dans `App\Support\Tarif`.
+
+| Sujet | Règle donnée par le client |
+| --- | --- |
+| Soutenance | Le 4 janvier 2027 (Q1). Une démonstration en local suffit (Q6). |
+| Rapports | En Word ou en PDF, envoyés par e-mail au professeur, à la fréquence choisie par l'équipe ; le respect de cette fréquence est noté (Q2, Q3). |
+| Méthode | Libre parmi celles du cours, mais une seule, appliquée jusqu'au bout (Q4). |
+| Produit attendu | Un site web ; une application mobile serait un bonus (Q5). La version finale du CDC ajoutera des fonctionnalités, les P0 ne changent pas (Q8). |
+| Comptes | Un convoyeur qui veut voyager crée un second compte, voyageur (Q10). Login au choix, mais unique (Q11). Pas d'âge minimum (Q12), pas de validation du convoyeur par un administrateur (Q14). |
+| Convoyeur | Une seule voiture (Q13). Un lieu de départ permanent, indiqué à l'inscription (Q18). Une wallet où arrivent ses gains (Q24). |
+| Prix d'une place | Calculé par la plateforme selon la distance depuis Thiès (Q15). Au moins 5 villes, avec une table fixe des distances (Q16, Q35). Pas d'étapes intermédiaires (Q17). |
+| Voyage | Pas de modification : on annule et on en crée un nouveau (Q19). Démarrer avant l'heure prévue est interdit (Q20). |
+| Annulation par le convoyeur | Pénalité de 500 F, débitée de sa wallet ; les voyageurs confirmés sont remboursés sans compensation. Un récidiviste voit sa note baisser et peut être suspendu (Q21, Q22). |
+| Recharge de la wallet | Simulée : le voyageur indique seulement le montant. La plateforme peut offrir un montant de départ entre 500 et 5 000 F à chaque inscrit (Q23). |
+| Paiement | À la confirmation, le prix est prélevé chez le voyageur et gardé par la plateforme ; il est versé au convoyeur à la fin du voyage (Q25). Commission : 20 % pour la plateforme, 80 % pour le convoyeur (Q26). |
+| Réservation | Une seule place par réservation (Q27). Le solde doit couvrir le prix avant d'envoyer la demande, sinon la plateforme invite à recharger (Q28). Pas de délai de réponse pour le convoyeur (Q29). |
+| Annulation par le voyageur | Coûte 20 % du prix du voyage, partagés 80 % pour le convoyeur et 20 % pour la plateforme (Q30). |
+| Notifications | Dans l'application ; l'e-mail et le SMS viendront plus tard (Q31). Après la confirmation, chacun voit le téléphone de l'autre (Q32). |
+| Administrateur | Il voit des statistiques générales : voyages par jour et par mois, villes les plus demandées, voyageurs transportés… (Q33). |
+| Signalements | Ils font baisser la note : blâme, puis suspension temporaire, puis exclusion, selon des seuils (Q34). |
+
+## Questions encore ouvertes
+
+- **Tarif au kilomètre** : le client dit « selon la distance » sans donner de tarif. Valeur provisoire de 30 F/km dans `config/covoiturage.php`, à fixer par le chef de projet.
+- **Pénalité du convoyeur si sa wallet ne suffit pas** : solde négatif autorisé, ou annulation refusée ?
+- **Annulation par le voyageur** : nous comprenons qu'il récupère les 80 % restants du prix payé. À confirmer.
+- **Seuils de la note** (blâme, suspension, exclusion) : à définir pour le Sprint 1.
 - Le §9 est un brouillon : une version finale du CDC est annoncée. Ce résumé sera mis à jour à sa sortie.

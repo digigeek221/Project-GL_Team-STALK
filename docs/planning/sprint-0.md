@@ -1,5 +1,7 @@
 # Sprint 0 – Fonctionnalités P0
 
+> **Mise à jour du 8 décembre 2026 :** les réponses du client changent plusieurs règles (prix calculé selon la distance, pénalités, paiement gardé par la plateforme jusqu'à la fin du voyage…). Chaque issue GitHub a reçu une section « Mise à jour : réponses du client » : **c'est l'issue qui fait foi**, pas le détail ci-dessous. Résumé des règles : [docs/cahier-des-charges](../cahier-des-charges/README.md#réponses-du-client-7-décembre-2026).
+
 Toutes les fonctionnalités P0 du cahier des charges : le CDC exige qu'elles soient livrées à 100 % et que 100 % de leurs tests réussissent (§8). Chacun garde un domaine proche de son rôle.
 
 Le Sprint 0 commence quand la base commune (étape 3) est fusionnée. Mouhamed relit et fusionne les Pull Requests et tient la feuille de suivi.
