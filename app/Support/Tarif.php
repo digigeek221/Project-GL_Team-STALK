@@ -5,7 +5,8 @@ namespace App\Support;
 use InvalidArgumentException;
 
 /**
- * Calculs de prix communs à toute l'équipe, d'après les réponses du client (issue #37).
+ * Calculs de prix communs à toute l'équipe, d'après le cahier des charges final (PLAT-00 à PLAT-03)
+ * et les réponses du client (issues #37 et #39).
  * Les valeurs sont dans config/covoiturage.php : on ne les recopie jamais dans le code.
  */
 class Tarif
@@ -35,11 +36,14 @@ class Tarif
     }
 
     /**
-     * Prix d'une place, calculé par la plateforme selon la distance (Q15), arrondi à la centaine de francs.
+     * Prix d'une place, calculé par la plateforme (PLAT-00) :
+     * 50 F par km, + 500 F si le voyage passe par le péage, + 1 000 F si la voiture est climatisée.
      */
-    public static function prixPlace(string $ville): int
+    public static function prixPlace(string $ville, bool $peage, bool $climatisee): int
     {
-        return (int) round(self::distance($ville) * config('covoiturage.prix_par_km'), -2);
+        return self::distance($ville) * config('covoiturage.prix_par_km')
+            + ($peage ? config('covoiturage.supplement_peage') : 0)
+            + ($climatisee ? config('covoiturage.supplement_climatisation') : 0);
     }
 
     /**

@@ -17,19 +17,38 @@ class TarifTest extends TestCase
         $this->assertGreaterThanOrEqual(5, count(Tarif::villes()));
     }
 
-    public function test_le_prix_d_une_place_depend_de_la_distance(): void
+    /** Applique la formule PLAT-00 du cahier des charges final. */
+    private function formulePlat00(): void
     {
-        config(['covoiturage.prix_par_km' => 30, 'covoiturage.villes' => ['Dakar' => 70]]);
-
-        $this->assertSame(70, Tarif::distance('Dakar'));
-        $this->assertSame(2100, Tarif::prixPlace('Dakar'));
+        config([
+            'covoiturage.prix_par_km' => 50,
+            'covoiturage.supplement_peage' => 500,
+            'covoiturage.supplement_climatisation' => 1000,
+            'covoiturage.villes' => ['Dakar' => 70],
+        ]);
     }
 
-    public function test_le_prix_est_arrondi_a_la_centaine(): void
+    public function test_le_prix_d_une_place_vaut_50_francs_par_km(): void
     {
-        config(['covoiturage.prix_par_km' => 30, 'covoiturage.villes' => ['Saint-Louis' => 195]]);
+        $this->formulePlat00();
 
-        $this->assertSame(5900, Tarif::prixPlace('Saint-Louis'));
+        $this->assertSame(70, Tarif::distance('Dakar'));
+        $this->assertSame(3500, Tarif::prixPlace('Dakar', peage: false, climatisee: false));
+    }
+
+    public function test_le_peage_ajoute_500_francs(): void
+    {
+        $this->formulePlat00();
+
+        $this->assertSame(4000, Tarif::prixPlace('Dakar', peage: true, climatisee: false));
+    }
+
+    public function test_la_climatisation_ajoute_1000_francs(): void
+    {
+        $this->formulePlat00();
+
+        $this->assertSame(4500, Tarif::prixPlace('Dakar', peage: false, climatisee: true));
+        $this->assertSame(5000, Tarif::prixPlace('Dakar', peage: true, climatisee: true));
     }
 
     public function test_un_paiement_est_partage_80_pour_le_convoyeur_et_20_pour_la_plateforme(): void
