@@ -49,7 +49,7 @@ Chaque membre a sa propre base sur son ordinateur. Pour qu'elles restent toutes 
 | Opérations de wallet (table `transaction_wallet`) | `type` : `RECHARGE`, `PAIEMENT`, `PENALITE`, `REMBOURSEMENT`, `GAIN` |
 | Modèles | `User`, `Voiture`, `Voyage`, `Reservation`, `Wallet`, `Transaction`, `Notification`, `Incident`, `Parametre` |
 | Places restantes d'un voyage | `$voyage->placesRestantes()` |
-| Règles de prix (réponses du client) | valeurs dans `config/covoiturage.php` ; calculs avec `App\Support\Tarif` : `villes()`, `distance($ville)`, `prixPlace($ville)`, `partConvoyeur($montant)`, `partPlateforme($montant)`, `penaliteAnnulationVoyageur($montant)` |
+| Règles de prix (réponses du client) | valeurs dans `config/covoiturage.php` ; calculs avec `App\Support\Tarif` : `villes()`, `distance($ville)`, `prixPlace($ville, $peage, $climatisee)`, `partConvoyeur($montant)`, `partPlateforme($montant)`, `penaliteAnnulationVoyageur($montant)` |
 | Pénalité du convoyeur | `config('covoiturage.penalite_annulation_convoyeur')` (500 F) |
 | Wallet de la plateforme | `Wallet::plateforme()` (issue #36) : elle garde l'argent entre la confirmation et la fin du voyage |
 | Routes | `login`, `logout`, `convoyeur.*` (préfixe `/convoyeur`), `voyageur.*` (préfixe `/voyageur`) |

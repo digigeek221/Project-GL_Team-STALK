@@ -5,26 +5,29 @@
 | Règles de la plateforme
 |--------------------------------------------------------------------------
 |
-| D'après les réponses du client (M. Fall) du 7 décembre 2026. Les numéros
-| renvoient aux questions résumées dans docs/cahier-des-charges/README.md.
+| D'après le cahier des charges final (9 décembre 2026, codes PLAT-xx) et les
+| réponses du client du 7 décembre (questions Qxx), résumés dans
+| docs/cahier-des-charges/README.md.
 | Montants en francs CFA. Pour les calculs, utiliser App\Support\Tarif.
 |
 */
 
 return [
 
-    // Q15 : la plateforme fixe le prix d'une place selon la distance depuis Thiès.
-    // Tarif PROVISOIRE : le client ne l'a pas précisé, il est à fixer par le chef de projet.
-    'prix_par_km' => 30,
+    // PLAT-00 : la plateforme calcule le prix d'un voyage : 50 F par km depuis Thiès,
+    // + 500 F si le voyage passe par le péage, + 1 000 F si la voiture est climatisée.
+    'prix_par_km' => 50,
+    'supplement_peage' => 500,
+    'supplement_climatisation' => 1000,
 
-    // Q26 : la plateforme garde 20 % de chaque paiement, le convoyeur reçoit 80 %.
+    // PLAT-01 et Q26 : la plateforme garde 20 % de chaque paiement, le convoyeur reçoit 80 %.
     'commission_plateforme' => 0.20,
 
     // Q21 et Q22 : pénalité fixe, débitée de la wallet du convoyeur qui annule un voyage.
     // Les voyageurs dont la réservation était confirmée sont remboursés sans compensation.
     'penalite_annulation_convoyeur' => 500,
 
-    // Q30 : un voyageur qui annule une réservation confirmée paie 20 % du prix du voyage,
+    // PLAT-03 et Q30 : un voyageur qui annule une réservation confirmée paie 20 % du prix du voyage,
     // partagés entre le convoyeur (80 %) et la plateforme (20 %).
     'taux_penalite_annulation_voyageur' => 0.20,
 
