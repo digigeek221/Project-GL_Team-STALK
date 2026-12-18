@@ -32,7 +32,7 @@ class User extends Authenticatable
     protected static function booted(): void
     {
         static::created(function (User $user) {
-            if ($user->role === 'voyageur') {
+            if (in_array($user->role, ['convoyeur', 'voyageur'], true)) {
                 $user->wallet()->create(['solde' => 0]);
             }
         });
@@ -57,9 +57,9 @@ class User extends Authenticatable
         return $this->hasOne(Wallet::class, 'utilisateur_id');
     }
 
-    public function voitures(): HasMany
+    public function voiture(): HasOne
     {
-        return $this->hasMany(Voiture::class, 'convoyeur_id');
+        return $this->hasOne(Voiture::class, 'convoyeur_id');
     }
 
     public function voyages(): HasMany

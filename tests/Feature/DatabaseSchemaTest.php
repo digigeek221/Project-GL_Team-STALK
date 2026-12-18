@@ -91,7 +91,7 @@ class DatabaseSchemaTest extends TestCase
         }
     }
 
-    public function test_creating_a_traveler_creates_a_wallet_but_a_driver_does_not(): void
+    public function test_creating_a_traveler_or_driver_creates_a_wallet(): void
     {
         $traveler = User::factory()->create(['role' => 'voyageur']);
         $driver = User::factory()->create(['role' => 'convoyeur']);
@@ -99,7 +99,8 @@ class DatabaseSchemaTest extends TestCase
         $this->assertNotNull($traveler->wallet);
         $this->assertSame('0.00', $traveler->wallet->solde);
         $this->assertMatchesRegularExpression('/^\d{9}$/', $traveler->telephone);
-        $this->assertNull($driver->wallet);
+        $this->assertNotNull($driver->wallet);
+        $this->assertSame('0.00', $driver->wallet->solde);
     }
 
     public function test_remaining_seats_subtract_only_confirmed_reservations(): void

@@ -2,7 +2,7 @@
     @guest
         <a href="/" class="hover:text-thiesgo-green">Accueil</a>
         <a href="{{ route('login') }}" class="hover:text-thiesgo-green">Se connecter</a>
-        <a href="#" class="font-semibold text-thiesgo-orange">S'inscrire</a>
+        <a href="{{ route('inscription.convoyeur') }}" class="font-semibold text-thiesgo-orange">S'inscrire</a>
     @endguest
 
     @auth
