@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('voiture', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('convoyeur_id')->constrained('users');
+            $table->foreignId('convoyeur_id')->unique()->constrained('users');
             $table->string('marque', 60);
             $table->unsignedTinyInteger('nombre_places');
             $table->boolean('climatisee');

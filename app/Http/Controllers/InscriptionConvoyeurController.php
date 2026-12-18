@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
 class InscriptionConvoyeurController extends Controller
@@ -28,8 +29,8 @@ class InscriptionConvoyeurController extends Controller
                 'date_naissance' => $donnees['date_naissance'],
                 'telephone' => $donnees['telephone'],
                 'adresse_domicile' => $donnees['adresse_domicile'],
+                'mot_de_passe_hash' => Hash::make($donnees['password']),
                 'email' => $donnees['email'],
-                'mot_de_passe_hash' => $donnees['password'],
             ]);
 
             $convoyeur->voiture()->create([

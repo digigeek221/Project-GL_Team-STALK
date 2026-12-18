@@ -7,11 +7,17 @@
         <h1 class="font-display text-3xl text-thiesgo-green">Créer un compte convoyeur</h1>
         <p class="mt-2 text-gray-600">Renseignez vos informations et celles de votre voiture.</p>
 
-        @if ($errors->any())
-            <div class="mt-6 rounded-xl border border-red-300 bg-red-50 p-4 text-red-800" role="alert">
-                <p class="font-semibold">Le formulaire contient des erreurs. Corrigez les champs indiqués.</p>
-            </div>
-        @endif
+       @if ($errors->any())
+    <div class="mt-6 rounded-xl border border-red-300 bg-red-50 p-4 text-red-800" role="alert">
+        <p class="font-semibold">Le formulaire contient des erreurs :</p>
+
+        <ul class="mt-2 list-disc pl-5">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
         <form method="POST" action="{{ route('inscription.convoyeur.store') }}" class="mt-6 space-y-5">
             @csrf
