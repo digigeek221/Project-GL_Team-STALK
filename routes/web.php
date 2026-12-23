@@ -1,37 +1,53 @@
 <?php
 
 use App\Http\Controllers\Auth\ConnexionController;
+use App\Http\Controllers\InscriptionVoyageurController;
 use Illuminate\Support\Facades\Route;
 
-// Page d'accueil publique (E3-04)
+// Page d'accueil publique
 Route::view('/', 'accueil')->name('accueil');
 
-// Connexion et déconnexion (E3-02 : Mouhamed)
+// Connexion et inscriptions
 Route::middleware('guest')->group(function () {
-    Route::get('/connexion', [ConnexionController::class, 'create'])->name('login');
+
+    Route::get('/connexion', [ConnexionController::class, 'create'])
+        ->name('login');
+
     Route::post('/connexion', [ConnexionController::class, 'store'])
-        ->middleware('throttle:5,1') // au maximum 5 essais par minute
+        ->middleware('throttle:5,1')
         ->name('connexion');
-    // CONV-00, VOY-00 (inscriptions) : Souleyemane
+
+    // VOY-00 : Inscription voyageur
+    Route::get('/inscription/voyageur', [InscriptionVoyageurController::class, 'create'])
+        ->name('inscription.voyageur');
+
+    Route::post('/inscription/voyageur', [InscriptionVoyageurController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('inscription.voyageur.store');
 });
 
+// Déconnexion
 Route::post('/deconnexion', [ConnexionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
 
-// Espace convoyeur : réservé aux utilisateurs connectés avec le rôle « convoyeur »
-Route::middleware(['auth', 'role:convoyeur'])->prefix('convoyeur')->name('convoyeur.')->group(function () {
-    Route::view('/', 'convoyeur.accueil')->name('accueil');
-    // CONV-01, CONV-04 : Benimianz — CONV-02, CONV-03, CONV-05 : Babacar
-});
+// Espace convoyeur
+Route::middleware(['auth', 'role:convoyeur'])
+    ->prefix('convoyeur')
+    ->name('convoyeur.')
+    ->group(function () {
+        Route::view('/', 'convoyeur.accueil')->name('accueil');
+    });
 
-// Espace voyageur : réservé aux utilisateurs connectés avec le rôle « voyageur »
-Route::middleware(['auth', 'role:voyageur'])->prefix('voyageur')->name('voyageur.')->group(function () {
-    Route::view('/', 'voyageur.accueil')->name('accueil');
-    // VOY-01, VOY-02 : Abdoulaye — VOY-03, VOY-04 : Sérigne
-});
+// Espace voyageur
+Route::middleware(['auth', 'role:voyageur'])
+    ->prefix('voyageur')
+    ->name('voyageur.')
+    ->group(function () {
+        Route::view('/', 'voyageur.accueil')->name('accueil');
+    });
 
-// Route temporaire pour tester le gabarit (Issue #16)
+// Route temporaire pour tester le gabarit
 Route::get('/test-layout', function () {
     return view('test');
 });
